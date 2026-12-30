@@ -18,9 +18,56 @@
 #
 #   ./booklet.sh guide.pdf 32
 #
+#   ./booklet.sh --help
+#
 # ============================================================
 
 set -euo pipefail
+
+# ------------------------------------------------------------
+# Help
+# ------------------------------------------------------------
+
+usage() {
+    cat <<EOF
+Usage:
+    $0 [INPUT.pdf] [SIGNATURE_PAGES]
+    $0 -h | --help
+
+Impose A4 pages onto A3 landscape sheets for booklet printing
+using pdfimpose 2.9.0 (hardcover mode, no scaling).
+
+Arguments:
+    INPUT.pdf          Source A4 PDF (default: guide.pdf)
+    SIGNATURE_PAGES    Pages per signature (default: 16)
+                       Must be a multiple of 4 and >= 4.
+
+Output:
+    <basename>-A3-<SIGNATURE_PAGES>page-signatures.pdf
+
+Example:
+    $0 guide.pdf 32
+
+Print settings:
+    Paper:       A3
+    Orientation: Landscape
+    Scaling:     100% / Actual size
+    Duplex:      Yes
+    Binding:     Left
+
+Requires:
+    pdfimpose 2.9.0 (python3 -m pip install pdfimpose==2.9.0)
+EOF
+}
+
+for arg in "$@"; do
+    case "$arg" in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+    esac
+done
 
 # ------------------------------------------------------------
 # Arguments
